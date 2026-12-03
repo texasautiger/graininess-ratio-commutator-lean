@@ -4,3 +4,4 @@ import GraininessRatio.Lattices
 import GraininessRatio.Energy
 import GraininessRatio.Consequences
 import GraininessRatio.Examples
+import GraininessRatio.Geometry

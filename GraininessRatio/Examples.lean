@@ -44,4 +44,29 @@ theorem uniform_error_bound (f : ℝ → ℝ) (t h a b c K : ℝ) (hh : h ≠ 0)
   rw [he, abs_div, abs_of_nonneg (sq_nonneg h), div_le_iff₀ (sq_pos_of_ne_zero hh)]
   exact (abs_add_le _ _).trans (by linarith [add_le_add hp hm, show 2*K*h^2*h^2 = 2*(K*h^4) by ring])
 
+theorem fibonacci_stencil (n : ℕ) (a b d : ℝ) :
+    let u : ℝ := Nat.fib (n+2)
+    let v : ℝ := Nat.fib (n+1)
+    (d-b)/u - (b-a)/v =
+      (v*d - (Nat.fib (n+3) : ℝ)*b + u*a)/(u*v) := by
+  dsimp only
+  have hu : (Nat.fib (n+2) : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.fib_pos.mpr (show 0 < n+2 by omega)).ne'
+  have hv : (Nat.fib (n+1) : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.fib_pos.mpr (show 0 < n+1 by omega)).ne'
+  have hs : Nat.fib (n+3) = Nat.fib (n+1) + Nat.fib (n+2) := Nat.fib_add_two (n := n+1)
+  rw [hs, Nat.cast_add]
+  field_simp [hu,hv] <;> ring
+
+theorem quantum_shift (f : ℝ → ℝ) (q t : ℝ) :
+    (fun x => x * f x) (q*t) = q*(t*f (q*t)) := by ring
+
+theorem harmonic_steps (H : ℕ → ℝ) (hH : ∀ n : ℕ, H (n+1) = H n + 1/((n:ℝ)+1))
+    (n : ℕ) : H (n+2)-H (n+1) = 1/((n:ℝ)+2) ∧ H (n+1)-H n = 1/((n:ℝ)+1) := by
+  constructor
+  · rw [hH (n+1), add_sub_cancel_left]
+    push_cast
+    ring_nf
+  · rw [hH n]; ring
+
 end GraininessRatio

@@ -78,7 +78,7 @@ theorem harmonic_stencil (a b d n : ℝ) (hn : 0 < n) :
 theorem fibonacci_steps (n : ℕ) :
     Nat.fib (n+4) - Nat.fib (n+3) = Nat.fib (n+2) ∧
     Nat.fib (n+3) - Nat.fib (n+2) = Nat.fib (n+1) := by
-  constructor <;> rw [Nat.fib_add_two] <;> exact Nat.add_sub_cancel_right _ _
+  exact ⟨Nat.fib_add_two_sub_fib_add_one (n := n+2), Nat.fib_add_two_sub_fib_add_one (n := n+1)⟩
 
 theorem reversal (a t b : ℝ) :
     (-a - -t = t-a) ∧ (-t - -b = b-t) ∧

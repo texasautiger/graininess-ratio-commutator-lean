@@ -22,6 +22,8 @@ Lean 4 and mathlib formalization accompanying John M. Davis's *Graininess Ratio 
 * **Adjoint signs.** In an associative algebra with AB=qBA and [A,B]=AB−BA, reversing A and B gives the factor q⁻¹−1. The manuscript prints 1−q⁻¹ in the reverse iterated formula. Ordinary operator composition also reverses the manuscript's left-to-right derivative strings.
 * **Classification.** The case c=1 has the arithmetic solution tₖ=t₀+kh₀. The exponential expression A+B cᵏ applies for c≠1. At the accumulation point of the closed quantum lattice the positive-spacing hypothesis fails. Its stencil and ratio apply on the positive orbit.
 
+* **Mesh refinement.** A shrinking geometric mean alone does not force both steps to shrink. With forward step 1 and backward step 1/(n+1) at 0, the forward difference quotient of x² stays 1 while its ordinary derivative is 0.
+
 ## Build
 
 ```sh

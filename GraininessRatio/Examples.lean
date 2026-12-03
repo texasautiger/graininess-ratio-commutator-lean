@@ -69,4 +69,14 @@ theorem harmonic_steps (H : ℕ → ℝ) (hH : ∀ n : ℕ, H (n+1) = H n + 1/((
     ring_nf
   · rw [hH n]; ring
 
+/-- The geometric mean alone can shrink while the forward difference of x² at 0 stays one.
+The forward neighbor is 1 and the backward neighbor is −1/(n+1). -/
+theorem refinement_needs_both_steps :
+    Tendsto (fun n : ℕ => Real.sqrt (1 * (1 / ((n:ℝ)+1)))) atTop (𝓝 0) ∧
+      ((1:ℝ)^2 - 0^2)/(1-0) ≠ deriv (fun x : ℝ => x^2) 0 := by
+  constructor
+  · simpa using (Real.continuous_sqrt.continuousAt.tendsto.comp
+      (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto _ atTop (𝓝 (0:ℝ))))
+  · norm_num [deriv_pow]
+
 end GraininessRatio

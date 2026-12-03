@@ -3,7 +3,7 @@ import Mathlib
 namespace GraininessRatio
 
 /-- An invariant of every consecutive pair is constant on a bi-infinite orbit. -/
-private theorem int_constant {α : Type*} (u : ℤ → α) (hu : ∀ k, u (k+1) = u k) :
+theorem eq_at_zero_of_succ_eq {α : Type*} (u : ℤ → α) (hu : ∀ k, u (k+1) = u k) :
     ∀ k, u k = u 0 := by
   intro k
   cases k with
@@ -24,8 +24,8 @@ theorem step_recurrence (x : ℤ → ℝ) (c : ℝ) (h : ∀ k, step x k ≠ 0)
 
 theorem arithmetic_lattice (x : ℤ → ℝ) (hr : ∀ k, step x (k+1) = 1 * step x k) (k : ℤ) :
     x k = x 0 + (k : ℝ) * step x 0 := by
-  have hs := int_constant (step x) (fun i => by simpa using hr i)
-  have hi := int_constant (fun i => x i - (i : ℝ) * step x 0) (by
+  have hs := eq_at_zero_of_succ_eq (step x) (fun i => by simpa using hr i)
+  have hi := eq_at_zero_of_succ_eq (fun i => x i - (i : ℝ) * step x 0) (by
     intro i
     push_cast
     have he := hs i
@@ -39,13 +39,13 @@ theorem geometric_lattice (x : ℤ → ℝ) {c : ℝ} (hc : 0 < c) (hne : c ≠ 
     ∃ A B : ℝ, ∀ k : ℤ, x k = A + B * c^k := by
   let B := step x 0 / (c-1)
   have hB : B * (c-1) = step x 0 := div_mul_cancel₀ _ (sub_ne_zero.mpr hne)
-  have hs := int_constant (fun i : ℤ => step x i / c^i) (by
+  have hs := eq_at_zero_of_succ_eq (fun i : ℤ => step x i / c^i) (by
     intro i
     dsimp only
     rw [hr, zpow_add_one₀ hc.ne']
     field_simp [hc.ne'] <;> ring)
   refine ⟨x 0 - B, B, fun k => ?_⟩
-  have hi := int_constant (fun i : ℤ => x i - B*c^i) (by
+  have hi := eq_at_zero_of_succ_eq (fun i : ℤ => x i - B*c^i) (by
     intro i
     have he := hs i
     simp only [zpow_zero, div_one] at he
@@ -114,5 +114,17 @@ theorem log_accumulation {ι : Type*} (s : Finset ι) (p : ι → ℝ) (hp : ∀
     Real.exp (∑ i ∈ s, Real.log (p i)) = ∏ i ∈ s, p i := by
   rw [Real.exp_sum]
   exact Finset.prod_congr rfl (fun i hi => Real.exp_log (hp i hi))
+
+theorem exists_unequal_edge {α : Type*} (p : ℤ → α) (h : ∃ i j, p i ≠ p j) :
+    ∃ k, p (k+1) ≠ p k := by
+  by_contra! he
+  obtain ⟨i,j,hij⟩ := h
+  exact hij ((eq_at_zero_of_succ_eq p he i).trans (eq_at_zero_of_succ_eq p he j).symm)
+
+theorem dual_resolution_skew (u v : ℝ) :
+    Real.sqrt (v*u) = Real.sqrt (u*v) ∧
+    Real.sqrt (v/u) = (Real.sqrt (u/v))⁻¹ := by
+  rw [mul_comm v u, ← Real.sqrt_inv, inv_div]
+  exact ⟨rfl, rfl⟩
 
 end GraininessRatio

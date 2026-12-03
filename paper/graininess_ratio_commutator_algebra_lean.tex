@@ -6,6 +6,7 @@
 %\usepackage{enumerate}
 \usepackage{xcolor}
 \usepackage{mathrsfs}
+\usepackage[hidelinks]{hyperref}
 
 %\usepackage{refcheck}
 
@@ -168,13 +169,13 @@ If $t$ is right-scattered (i.e., $\mu(t) > 0$), then $f^\Delta(t)$ is the forwar
 \begin{equation*}
     f^\Delta(t) = \frac{f(\sigma(t)) - f(t)}{\mu(t)}.
 \end{equation*}
-Note that this corresponds to the usual forward difference operator on $\Z$ (or $h\Z$), the usual forward $q$-difference on $\T=\overline{q^\Z}$ as systematically developed by Jackson \cite{Jackson1910}, Kac and Cheung \cite{KacCheung2002}, and Ernst \cite{Ernst2012}, and limits to $f'(t)$ on $\R$, but handles forward derivatives on more general $\T$ as well.
+Note that this corresponds to the usual forward difference operator on $\Z$ (or $h\Z$), the usual forward $q$-difference on the positive orbit $q^\Z$ as systematically developed by Jackson \cite{Jackson1910}, Kac and Cheung \cite{KacCheung2002}, and Ernst \cite{Ernst2012}, and limits to $f'(t)$ on $\R$, but handles forward derivatives on more general $\T$ as well.
 
 If $t$ is left-scattered (i.e., $\nu(t) > 0$), then $f^\nabla(t)$ is the backward difference quotient:
 \begin{equation*}
     f^\nabla(t) = \frac{f(t) - f(\rho(t))}{\nu(t)}.
 \end{equation*}
-As above, this corresponds to the usual backward difference operator on $\Z$ (or $h\Z$), the usual backward $q$-difference on $\T=\overline{q^\Z}$, and limits to $f'(t)$ on $\R$, but handles backward derivatives on more general $\T$ as well.
+As above, this corresponds to the usual backward difference operator on $\Z$ (or $h\Z$), the usual backward $q$-difference on the positive orbit $q^\Z$, and limits to $f'(t)$ on $\R$, but handles backward derivatives on more general $\T$ as well.
 \end{remark}
 
 \begin{definition}\label{def:discrete_regular}
@@ -239,6 +240,8 @@ This formulation highlights that the graininess functions $\mu$ and $\nu$ act as
 % \end{definition}
 
 Throughout this work, we assume that $\T$ is a discrete time scale. We demonstrate that the graininess ratio $\phi$ serves as the fundamental invariant unifying three distinct aspects of the theory: it governs the noncommutative operator algebra as the coefficient of an Ore extension (Section~\ref{sec:commutator}); it acts as the Radon-Nikodym derivative relating the forward and backward measures on their common positive atoms (Section~\ref{sec:measure}); and it determines the weight introduced by reversing the order of the derivatives in an eigenvalue equation (Section~\ref{sec:spectral}). We conclude by classifying canonical time scales and interpreting $\phi$ physically as lattice acceleration (Sections~\ref{sec:class}--\ref{sec:apps}).
+
+The accompanying \href{https://github.com/texasautiger/graininess-ratio-commutator-lean}{Lean~4 formalization and theorem index} give the precise hypotheses and machine-checked proofs.
 
 
 % \begin{proposition}[Radon-Nikodym relation between delta and nabla measures]
@@ -776,7 +779,7 @@ noncommutativity arises entirely from local geometric asymmetry of the time scal
 % precisely when the time scale is regular at $t$.
 % \end{remark}
 
-\subsection{Constant $\phi$ and $q$-commutation}
+\subsection{\texorpdfstring{Constant $\phi$ and $q$-commutation}{Constant phi and q-commutation}}
 
 The commutator factorization established in Theorem~\ref{thm:commutator_formula}
 reveals that the forward and backward dynamic derivatives generate a
@@ -786,7 +789,7 @@ ratio $\phi(t)$.
 We illustrate this algebraic structure in the case of constant graininess ratio and
 describe how nonconstant $\phi$ leads to richer commutator hierarchies.
 
-Consider the quantum time scale $\T=\overline{q^{\Z}}$ with $q>1$. Then
+Consider the quantum time scale $\T=\overline{q^{\Z}}$ with $q>1$. The accumulation point $0$ has zero graininess. For each $t$ on the positive orbit $q^\Z$, the jumps are
 $
 \sigma(t)=qt,
 $
@@ -828,7 +831,7 @@ q\,(f^\nabla)^\Delta(t),
 q^{-1}(f^\Delta)^\nabla(t).
 \]
 
-Thus, on $\overline{q^{\Z}}$, the forward and backward dynamic derivatives satisfy
+Thus, on the positive orbit $q^\Z$, the forward and backward dynamic derivatives satisfy
 a constant $q$-commutation relation. Specializing the commutator formula of
 Theorem~\ref{thm:commutator_formula} to $\phi(t)\equiv q$ yields
 \[
@@ -1033,7 +1036,7 @@ DN = M_{1/\phi}\,ND.
 Thus, by Proposition~\ref{prop:closure_criterion}, $\Delta$ and $\nabla$
 generate a skew (Ore-type) operator algebra, with the
 graininess ratio $\phi$ acting as the deformation parameter.  In the constant
-case $\phi\equiv q$ (e.g.\ on $\overline{q^{\Z}}$), this reduces to the familiar
+case $\phi\equiv q$ (e.g.\ on the positive orbit $q^\Z$), this reduces to the familiar
 $q$-commutation relation $ND=q\,DN$, characteristic of
 a noncommutative calculus (see, e.g., Manin \cite{Manin1988} and Majid
 \cite{Majid1995}).
@@ -1141,9 +1144,8 @@ is called the \emph{local commutator magnitude}. It measures the intrinsic
 strength of geometric asymmetry at the point $t$.
 \end{definition}
 
-\begin{proposition}[Operator norm bound]
-Let $\|\cdot\|_\infty$ denote the supremum norm on functions over $\T$. Then
-for any function $f$,
+\begin{proposition}[Supremum-norm bound]
+Let $E$ be a nonempty subset of $\T^\kappa_\kappa$ on which both mixed derivatives of $f$ are defined. Suppose that $\phi-1$ and $(f^\nabla)^\Delta$ are bounded on $E$. With $\|u\|_\infty=\sup_{t\in E}|u(t)|$, one has
 \[
 \|[\Delta,\nabla]f\|_\infty
 \le
@@ -1152,7 +1154,7 @@ for any function $f$,
 \end{proposition}
 
 \begin{proof}
-Taking the supremum over $t$ in \eqref{eq:commutator_magnitude} gives
+Taking the supremum over $t\in E$ in \eqref{eq:commutator_magnitude} gives
 \[
 \sup_t |[\Delta,\nabla]f(t)|
 \le
@@ -1361,9 +1363,7 @@ from the Key Identity and require no symmetry assertion.
 
 \section{Classification and Examples}\label{sec:class}
 
-The graininess ratio $\phi(t)$ provides a fundamental invariant for classifying
-canonical discrete time scales. In particular, constant graininess ratio corresponds
-precisely to exponential (quantum) lattices.
+A constant graininess ratio determines a recurrence for the spacings of an ordered lattice. Its solutions yield arithmetic lattices when the ratio is one and affine images of geometric lattices otherwise.
 
 % \begin{example}[Quantum time scale]\label{ex:quantum_scale}
 % Consider the quantum time scale
@@ -1395,26 +1395,17 @@ precisely to exponential (quantum) lattices.
 
 \begin{proposition}[Classification of constant-graininess ratio lattices]
 \label{prop:constant_phi_classification}
-Let $\T=\{t_k\}_{k\in\Z}$ be a discrete time scale.
-If
-$
-\phi(t_k) \equiv c > 0,
-$
-then 
-$
-t_k = A + B\,c^k
-$
-for constants $A,B$.
-
-In particular:
+Let $(t_k)_{k\in\Z}$ be a strictly increasing orbit of consecutive lattice points, and set $h_k=t_{k+1}-t_k$. Suppose that $\phi(t_k)=h_k/h_{k-1}=c>0$ for every $k$. Then
 \begin{enumerate}
-\item[(a)] If $c=1$, then $\T$ is an arithmetic lattice.
-\item[(b)] If $c\neq 1$, then
-$\T$ is a geometric \textup{(}quantum\textup{)} lattice.
+\item[(a)] If $c=1$, then $t_k=t_0+kh_0$.
+\item[(b)] If $c\ne1$, then $t_k=A+Bc^k$, where $B=h_0/(c-1)$ and $A=t_0-B$.
 \end{enumerate}
-Thus, arithmetic and geometric time scales are precisely those with constant
-graininess ratio.
+Conversely, the strictly increasing lattices of these two forms have the indicated ratios.
 \end{proposition}
+
+\begin{proof}
+The recurrence $h_{k+1}=ch_k$ gives $h_k=h_0c^k$ for all integers $k$, since $c>0$ permits iteration in both directions. In case (a), $t_k-kh_0$ has zero successive difference and hence equals $t_0$. In case (b), $t_k-Bc^k$ has successive difference $h_k-B(c-1)c^k=0$ and hence equals $A$. Taking consecutive differences of each formula gives the converse.
+\end{proof}
 
 \begin{remark}
 Note that the $c=1$ case above is the important class of linear graininess time scales studied by Filipuk and Hilger~\cite{Filipuk2013}. The constant $c\not=1$ case has a substantial literature in the $q$-difference and quantum calculus community as mentioned earlier. More general time scales correspond to nonconstant graininess ratio. In such cases,
@@ -1456,7 +1447,7 @@ f^\Delta(t)-f^\nabla(t)
 =
 \frac{f(t+h)-2f(t)+f(t-h)}{h}.
 \]
-Using Taylor expansion,
+For $f\in C^4(\R)$, fix $t$ and evaluate the stencil at $t-h,t,t+h$. Taylor expansion about $t$ gives the pointwise estimate
 \[
 \frac{1}{h}\,\mathcal{L}f(t)
 =
@@ -1468,7 +1459,7 @@ which converges to the classical second derivative as $h\to0$.
 
 
 \begin{example}[Quantum lattice $\overline{q^{\Z}}$]
-Let $q>1$ and $\T=\overline{q^{\Z}}$. This time scale models the $q$-deformed harmonic oscillator described by Macfarlane \cite{Macfarlane1989} and Biedenharn \cite{Biedenharn1989}. Then
+Let $q>1$ and $\T=\overline{q^{\Z}}$. This time scale models the $q$-deformed harmonic oscillator described by Macfarlane \cite{Macfarlane1989} and Biedenharn \cite{Biedenharn1989}. At each $t\in q^\Z$ we have
 \[
 \mu(t)=(q-1)t,
 \qquad
@@ -1682,10 +1673,9 @@ These quantities allow reconstruction of the forward and backward step sizes:
 In this form, the forward step size is the product of resolution and skew,
 while the backward step size is the quotient.
 
-As $g(t)\to0$, the mesh locally refines, and discrete difference quotients
-converge to continuous derivatives. The skew $s(t)$, by contrast, measures
-forward/backward asymmetry independently of mesh refinement: even as $g(t)\to0$, deviations of
-$s(t)$ from unity indicate persistent asymmetry in the local lattice geometry.
+For a function differentiable at a fixed point $t$, the forward and backward difference quotients both converge to $f'(t)$ along a family of meshes if $\mu(t)\to0$ and $\nu(t)\to0$. Indeed, each is a one-sided difference quotient with increment tending to zero.
+
+The geometric mean alone gives a weaker condition. At $t=0$, take forward step $1$ and backward step $1/(n+1)$. Then $g(0)=1/\sqrt{n+1}\to0$, while for $f(x)=x^2$ the forward quotient is always $1$ and $f'(0)=0$. The reconstruction formulas explain the role of skew: if $s$ stays bounded above and bounded away from zero, then $g\to0$ forces both steps to shrink.
 
 Under time reversal,
 $
@@ -1751,7 +1741,7 @@ so $\log\phi$ is the discrete logarithmic derivative of the mesh scale.
 This identifies $\phi$ as a scale-invariant measure of lattice deformation:
 it detects relative change in step size independently of absolute resolution.
 In particular, uniform lattices satisfy $\log\phi=0$, while exponential lattices
-such as $\overline{q^\Z}$ satisfy $\log\phi=\log q$.
+such as the positive orbit $q^\Z$ satisfy $\log\phi=\log q$.
 
 % More generally, cumulative geometric distortion along the lattice is governed by
 % \[
@@ -2027,6 +2017,7 @@ J.~W.~Rogers, Jr. and Q.~Sheng,
 Notes on the diamond-$\alpha$ dynamic derivative on time scales,
 {\it J. Math. Anal. Appl.} \textbf{326} (2007), 228--241.
 
+\enlargethispage{3\baselineskip}
 \bibitem{Sheng2006}
 Q.~Sheng, M.~Fadag, J.~M.~Henderson, and J.~M.~Davis,
 An exploration of combined dynamic derivatives on time scales and their applications,

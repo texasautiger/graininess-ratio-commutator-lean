@@ -1,5 +1,6 @@
 import GraininessRatio.Hilger
 import GraininessRatio.Consequences
-import GraininessRatio.Examples
+import GraininessRatio.Accuracy
 import GraininessRatio.Energy
 import GraininessRatio.Summary
+import GraininessRatio.Duality

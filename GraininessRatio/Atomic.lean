@@ -14,7 +14,7 @@ noncomputable def meshMeasure (w : T → ℝ) : Measure T :=
 
 theorem mesh_atom (w : T → ℝ) (t : T) : meshMeasure w {t} = ENNReal.ofReal (w t) := by
   rw [meshMeasure, weighted, withDensity_apply _ (measurableSet_singleton t),
-    lintegral_singleton' (measurable_of_countable _)]; simp
+    lintegral_singleton' (measurable_of_countable _)]; simp [ENNReal.ofReal]
 
 theorem mesh_rnDeriv (σ ρ : T → T) (h : ∀ t, Interior σ ρ t) (t : T) :
     ((meshMeasure (mu σ)).rnDeriv (meshMeasure (nu ρ)) t).toReal = phi σ ρ t := by

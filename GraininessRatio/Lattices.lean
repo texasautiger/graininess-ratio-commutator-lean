@@ -93,4 +93,26 @@ theorem resolution_skew (u v : ℝ) (hu : 0 < u) (hv : 0 < v) :
   have hb : u*v/(u/v) = v^2 := by field_simp <;> ring
   simp [ha, hb, hu.le, hv.le]
 
+theorem arithmetic_ratio (A h : ℝ) (hh : h ≠ 0) (k : ℤ) :
+    let x := fun i : ℤ => A + (i : ℝ)*h
+    step x (k+1)/step x k = 1 := by
+  dsimp [step]
+  push_cast
+  ring_nf
+  simp [hh]
+
+theorem geometric_ratio (A B c : ℝ) (hB : B ≠ 0) (hc : 0 < c) (hne : c ≠ 1) (k : ℤ) :
+    let x := fun i : ℤ => A+B*c^i
+    step x (k+1)/step x k = c := by
+  have hs (i : ℤ) : step (fun j : ℤ => A+B*c^j) i = B*c^i*(c-1) := by
+    simp only [step, zpow_add_one₀ hc.ne']; ring
+  dsimp only
+  rw [hs, hs, zpow_add_one₀ hc.ne']
+  field_simp [hB, hc.ne', sub_ne_zero.mpr hne] <;> ring
+
+theorem log_accumulation {ι : Type*} (s : Finset ι) (p : ι → ℝ) (hp : ∀ i ∈ s, 0 < p i) :
+    Real.exp (∑ i ∈ s, Real.log (p i)) = ∏ i ∈ s, p i := by
+  rw [Real.exp_sum]
+  exact Finset.prod_congr rfl (fun i hi => Real.exp_log (hp i hi))
+
 end GraininessRatio

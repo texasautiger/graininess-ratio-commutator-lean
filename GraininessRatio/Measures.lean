@@ -52,4 +52,18 @@ end Weights
 theorem interval_endpoint_example :
     (∑ k ∈ Finset.Ico (0 : ℤ) 1, k) ≠ ∑ k ∈ Finset.Ioc (0 : ℤ) 1, k := by decide
 
+/-- On the time scale {0,1} the two measures are unit atoms at opposite endpoints. -/
+theorem endpoint_atoms :
+    ¬ (Measure.dirac (0 : ℝ) ≪ Measure.dirac (1 : ℝ)) ∧
+    ¬ (Measure.dirac (1 : ℝ) ≪ Measure.dirac (0 : ℝ)) := by
+  constructor
+  · intro h
+    have hz : Measure.dirac (1 : ℝ) ({0} : Set ℝ) = 0 := by simp
+    have := h hz
+    simpa using this
+  · intro h
+    have hz : Measure.dirac (0 : ℝ) ({1} : Set ℝ) = 0 := by simp
+    have := h hz
+    simpa using this
+
 end GraininessRatio

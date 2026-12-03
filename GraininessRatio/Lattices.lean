@@ -29,9 +29,10 @@ theorem arithmetic_lattice (x : ℤ → ℝ) (hr : ∀ k, step x (k+1) = 1 * ste
     intro i
     push_cast
     have he := hs i
-    unfold step at he
+    change x (i+1) - x i = step x 0 at he
     linarith) k
-  simpa using (show x k = x 0 + (k : ℝ) * step x 0 by simpa at hi; linarith)
+  simp only [Int.cast_zero, zero_mul, sub_zero] at hi
+  linarith
 
 theorem geometric_lattice (x : ℤ → ℝ) {c : ℝ} (hc : 0 < c) (hne : c ≠ 1)
     (hr : ∀ k, step x (k+1) = c * step x k) :
@@ -40,6 +41,7 @@ theorem geometric_lattice (x : ℤ → ℝ) {c : ℝ} (hc : 0 < c) (hne : c ≠ 
   have hB : B * (c-1) = step x 0 := div_mul_cancel₀ _ (sub_ne_zero.mpr hne)
   have hs := int_constant (fun i : ℤ => step x i / c^i) (by
     intro i
+    dsimp only
     rw [hr, zpow_add_one₀ hc.ne']
     field_simp [hc.ne'] <;> ring)
   refine ⟨x 0 - B, B, fun k => ?_⟩
@@ -48,9 +50,10 @@ theorem geometric_lattice (x : ℤ → ℝ) {c : ℝ} (hc : 0 < c) (hne : c ≠ 
     have he := hs i
     simp only [zpow_zero, div_one] at he
     have he' := (div_eq_iff (zpow_ne_zero i hc.ne')).mp he
-    unfold step at he'
+    change x (i+1) - x i = step x 0 * c^i at he'
+    dsimp only
     rw [zpow_add_one₀ hc.ne']
-    linear_combination he' + c^i * hB) k
+    linear_combination he' - c^i * hB) k
   simp only [zpow_zero, mul_one] at hi
   linarith
 
@@ -63,7 +66,7 @@ theorem quantum_stencil (a b d q t : ℝ) (hq : 1 < q) (ht : 0 < t) :
   have hq0 : q ≠ 0 := by linarith
   have hq1 : q-1 ≠ 0 := by linarith
   have hstep : q*t-t ≠ 0 := by nlinarith [mul_pos (sub_pos.mpr hq) ht]
-  have hback : t-t/q = (q*t-t)/q := by field_simp; ring
+  have hback : t-t/q = (q*t-t)/q := by field_simp <;> ring
   rw [hback]
   constructor <;> field_simp [hq0, hq1, hstep, ht.ne'] <;> ring
 
@@ -75,7 +78,7 @@ theorem harmonic_stencil (a b d n : ℝ) (hn : 0 < n) :
 theorem fibonacci_steps (n : ℕ) :
     Nat.fib (n+4) - Nat.fib (n+3) = Nat.fib (n+2) ∧
     Nat.fib (n+3) - Nat.fib (n+2) = Nat.fib (n+1) := by
-  constructor <;> rw [Nat.fib_add_two] <;> omega
+  constructor <;> rw [Nat.fib_add_two] <;> exact Nat.add_sub_cancel_right _ _
 
 theorem reversal (a t b : ℝ) :
     (-a - -t = t-a) ∧ (-t - -b = b-t) ∧
@@ -86,8 +89,8 @@ theorem resolution_skew (u v : ℝ) (hu : 0 < u) (hv : 0 < v) :
     Real.sqrt (u*v) * Real.sqrt (u/v) = u ∧
     Real.sqrt (u*v) / Real.sqrt (u/v) = v := by
   rw [← Real.sqrt_mul (mul_nonneg hu.le hv.le), ← Real.sqrt_div (mul_nonneg hu.le hv.le)]
-  have ha : u*v*(u/v) = u^2 := by field_simp; ring
-  have hb : u*v/(u/v) = v^2 := by field_simp; ring
+  have ha : u*v*(u/v) = u^2 := by field_simp <;> ring
+  have hb : u*v/(u/v) = v^2 := by field_simp <;> ring
   simp [ha, hb, hu.le, hv.le]
 
 end GraininessRatio

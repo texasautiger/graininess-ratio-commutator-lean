@@ -35,6 +35,8 @@ theorem iterated_adj {R : Type*} [Ring R] (a b c : R)
       _ = _ := by
         rw [hab, pow_succ, pow_succ]
         noncomm_ring
+        simp only [← pow_succ', ← pow_succ]
+        abel
 
 variable {T : Set ℝ}
 

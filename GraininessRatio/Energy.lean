@@ -4,7 +4,7 @@ namespace GraininessRatio.EnergyExample
 
 /-- Forward mesh on the integer-indexed lattice with t₀ = 0, t₁ = 1/4,
 t₂ = 17/64 and unit steps extending to infinity in both directions. -/
-def mesh (k : ℤ) : ℝ := if k = 0 then 1/4 else if k = 1 then 1/64 else 1
+noncomputable def mesh (k : ℤ) : ℝ := if k = 0 then 1/4 else if k = 1 then 1/64 else 1
 def spike (k : ℤ) : ℝ := if k = 0 then 2 else 0
 noncomputable def forward (f : ℤ → ℝ) (k : ℤ) := (f (k+1)-f k)/mesh k
 noncomputable def backward (f : ℤ → ℝ) (k : ℤ) := (f k-f (k-1))/mesh (k-1)
@@ -34,8 +34,8 @@ theorem energies :
   repeat' constructor
   all_goals rw [stencil_sum]
   all_goals first
-    | norm_num [mesh, spike, forward, backward, bracket]
     | intro k ha hb hc; simp [fzero k ha hb, bzero k hb hc, spike, hb]
+    | norm_num [mesh, spike, forward, backward, bracket]
 
 theorem uncertainty_fails :
     Real.sqrt (normSq (forward spike)) * Real.sqrt (normSq (backward spike)) <
@@ -43,5 +43,14 @@ theorem uncertainty_fails :
   rw [energies.2.1, energies.2.2.1, energies.2.2.2, ← Real.sqrt_mul (by norm_num)]
   norm_num
   nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 40)]
+
+/-- Two neighboring basis vectors detect the asymmetry of the centered operator in
+the forward-graininess weight (equivalently the ratio-weighted backward measure). -/
+theorem centered_weight_asymmetry :
+    let e₀ := fun k : ℤ => if k = 0 then (1 : ℝ) else 0
+    let e₁ := fun k : ℤ => if k = 1 then (1 : ℝ) else 0
+    mesh 0 * (forward e₁ 0 - backward e₁ 0) ≠
+      mesh 1 * (forward e₀ 1 - backward e₀ 1) := by
+  norm_num [mesh, forward, backward]
 
 end GraininessRatio.EnergyExample

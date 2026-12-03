@@ -1,0 +1,93 @@
+import Mathlib
+
+namespace GraininessRatio
+
+/-- An invariant of every consecutive pair is constant on a bi-infinite orbit. -/
+private theorem int_constant {α : Type*} (u : ℤ → α) (hu : ∀ k, u (k+1) = u k) :
+    ∀ k, u k = u 0 := by
+  intro k
+  cases k with
+  | ofNat n =>
+    induction n with
+    | zero => rfl
+    | succ n ih => exact (hu (n : ℤ)).trans ih
+  | negSucc n =>
+    induction n with
+    | zero => exact (hu (-1)).symm
+    | succ n ih => exact (hu (Int.negSucc (n+1))).symm.trans ih
+
+def step (x : ℤ → ℝ) (k : ℤ) := x (k+1) - x k
+
+theorem step_recurrence (x : ℤ → ℝ) (c : ℝ) (h : ∀ k, step x k ≠ 0)
+    (hr : ∀ k, step x (k+1) / step x k = c) :
+    ∀ k, step x (k+1) = c * step x k := fun k => (div_eq_iff (h k)).mp (hr k)
+
+theorem arithmetic_lattice (x : ℤ → ℝ) (hr : ∀ k, step x (k+1) = 1 * step x k) (k : ℤ) :
+    x k = x 0 + (k : ℝ) * step x 0 := by
+  have hs := int_constant (step x) (fun i => by simpa using hr i)
+  have hi := int_constant (fun i => x i - (i : ℝ) * step x 0) (by
+    intro i
+    push_cast
+    have he := hs i
+    unfold step at he
+    linarith) k
+  simpa using (show x k = x 0 + (k : ℝ) * step x 0 by simpa at hi; linarith)
+
+theorem geometric_lattice (x : ℤ → ℝ) {c : ℝ} (hc : 0 < c) (hne : c ≠ 1)
+    (hr : ∀ k, step x (k+1) = c * step x k) :
+    ∃ A B : ℝ, ∀ k : ℤ, x k = A + B * c^k := by
+  let B := step x 0 / (c-1)
+  have hB : B * (c-1) = step x 0 := div_mul_cancel₀ _ (sub_ne_zero.mpr hne)
+  have hs := int_constant (fun i : ℤ => step x i / c^i) (by
+    intro i
+    rw [hr, zpow_add_one₀ hc.ne']
+    field_simp [hc.ne'] <;> ring)
+  refine ⟨x 0 - B, B, fun k => ?_⟩
+  have hi := int_constant (fun i : ℤ => x i - B*c^i) (by
+    intro i
+    have he := hs i
+    simp only [zpow_zero, div_one] at he
+    have he' := (div_eq_iff (zpow_ne_zero i hc.ne')).mp he
+    unfold step at he'
+    rw [zpow_add_one₀ hc.ne']
+    linear_combination he' + c^i * hB) k
+  simp only [zpow_zero, mul_one] at hi
+  linarith
+
+theorem uniform_stencil (a b d h : ℝ) :
+    (d-b)/h - (b-a)/h = (d-2*b+a)/h := by ring
+
+theorem quantum_stencil (a b d q t : ℝ) (hq : 1 < q) (ht : 0 < t) :
+    (q*t-t)/(t-t/q) = q ∧
+    (d-b)/(q*t-t) - (b-a)/(t-t/q) = (d-(q+1)*b+q*a)/((q-1)*t) := by
+  have hq0 : q ≠ 0 := by linarith
+  have hq1 : q-1 ≠ 0 := by linarith
+  have hstep : q*t-t ≠ 0 := by nlinarith [mul_pos (sub_pos.mpr hq) ht]
+  have hback : t-t/q = (q*t-t)/q := by field_simp; ring
+  rw [hback]
+  constructor <;> field_simp [hq0, hq1, hstep, ht.ne'] <;> ring
+
+theorem harmonic_stencil (a b d n : ℝ) (hn : 0 < n) :
+    (1/(n+1))/(1/n) = n/(n+1) ∧
+    (d-b)/(1/(n+1)) - (b-a)/(1/n) = (n+1)*d-(2*n+1)*b+n*a := by
+  constructor <;> field_simp [hn.ne', (show n+1 ≠ 0 by linarith)] <;> ring
+
+theorem fibonacci_steps (n : ℕ) :
+    Nat.fib (n+4) - Nat.fib (n+3) = Nat.fib (n+2) ∧
+    Nat.fib (n+3) - Nat.fib (n+2) = Nat.fib (n+1) := by
+  constructor <;> rw [Nat.fib_add_two] <;> omega
+
+theorem reversal (a t b : ℝ) :
+    (-a - -t = t-a) ∧ (-t - -b = b-t) ∧
+    (-a - -t)/(-t - -b) = ((b-t)/(t-a))⁻¹ := by
+  simp [inv_div, sub_eq_add_neg, add_comm]
+
+theorem resolution_skew (u v : ℝ) (hu : 0 < u) (hv : 0 < v) :
+    Real.sqrt (u*v) * Real.sqrt (u/v) = u ∧
+    Real.sqrt (u*v) / Real.sqrt (u/v) = v := by
+  rw [← Real.sqrt_mul (mul_nonneg hu.le hv.le), ← Real.sqrt_div (mul_nonneg hu.le hv.le)]
+  have ha : u*v*(u/v) = u^2 := by field_simp; ring
+  have hb : u*v/(u/v) = v^2 := by field_simp; ring
+  simp [ha, hb, hu.le, hv.le]
+
+end GraininessRatio

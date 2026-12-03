@@ -1,1 +1,3 @@
-import GraininessRatio.Local
+import GraininessRatio.Operators
+import GraininessRatio.Measures
+import GraininessRatio.Lattices

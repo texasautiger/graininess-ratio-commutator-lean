@@ -241,7 +241,7 @@ This formulation highlights that the graininess functions $\mu$ and $\nu$ act as
 % and backward step sizes of the time scale.
 % \end{definition}
 
-Throughout this work, we assume that $\T$ is a discrete time scale. We demonstrate that the graininess ratio $\phi$ serves as the fundamental invariant unifying three distinct aspects of the theory: it is the multiplier in the skew reordering relation and its forward difference appears in the second commutator (Section~\ref{sec:commutator}); it acts as the Radon-Nikodym derivative relating the forward and backward measures on their common positive atoms (Section~\ref{sec:measure}); and it determines the weight introduced by reversing the order of the derivatives in an eigenvalue equation (Section~\ref{sec:spectral}). We conclude by classifying canonical time scales and interpreting $\phi$ physically as lattice acceleration (Sections~\ref{sec:class}--\ref{sec:apps}).
+The pointwise identities apply at isolated interior points of a time scale $\T$. For global statements about discrete time scales, including the measure results in Section~\ref{sec:measure}, we assume discreteness on the stated domain. For $q>1$, the geometric-lattice formulas concern the positive orbit $q^{\Z}$ of the closed time scale $q^{\Z}\cup\{0\}$. Both jumps preserve this orbit, and the accumulation point $0$ lies outside it. We demonstrate that the graininess ratio $\phi$ serves as the fundamental invariant unifying three distinct aspects of the theory: it is the multiplier in the skew reordering relation and its forward difference appears in the second commutator (Section~\ref{sec:commutator}); it acts as the Radon-Nikodym derivative relating the forward and backward measures on their common positive atoms (Section~\ref{sec:measure}); and it determines the weight introduced by reversing the order of the derivatives in an eigenvalue equation (Section~\ref{sec:spectral}). We conclude by classifying canonical time scales and interpreting $\phi$ physically as lattice acceleration (Sections~\ref{sec:class}--\ref{sec:apps}).
 
 The accompanying \href{https://github.com/texasautiger/graininess-ratio-commutator-lean}{Lean~4 formalization and theorem index} give the precise hypotheses and machine-checked proofs.
 
@@ -1160,8 +1160,9 @@ The commutator magnitude $\mathcal{A}(t)$ depends only on the intrinsic lattice
 geometry through the graininess ratio $\phi(t)=\mu(t)/\nu(t)$, and vanishes
 precisely when the forward and backward step sizes coincide. Thus,
 $\mathcal{A}(t)$ provides a quantitative measure of local deviation from
-uniformity. In particular, the commutator vanishes identically if and only if
-$\phi(t)=1$ everywhere on the time scale.
+uniformity. On any set $E$ of isolated interior points, the commutator vanishes
+at every point of $E$ for every real-valued test function if and only if
+$\phi(t)=1$ for every $t\in E$.
 \end{remark}
 
 
@@ -1251,6 +1252,15 @@ each singleton $\mu(t)=\phi(t)\nu(t)$, so summing $f(t)\mu(t)$ over $A$
 gives \eqref{eq:RN_integral_relation}. Absolute convergence follows by the
 same identity with $|f|$.
 \end{proof}
+
+In Lean, \texttt{mesh\_rnDeriv} proves the pointwise formula on a countable
+working type on which every point is interior. For the restrictions in this
+theorem, counting measure on $I$ carries the weights $\mu|_I$ and $\nu|_I$
+computed from the original jumps on $\T$. The general Lean lemmas
+\texttt{change\_density} and \texttt{ratio\_rnDeriv} give the corresponding
+measure identity and almost-everywhere density formula for these weights.
+Since each singleton in $I$ has positive $m_\nabla$-mass, the formula holds at
+every point of $I$. This argument also covers sets $I$ that the jumps do not preserve.
 
 Endpoints can prevent absolute continuity on the full time scale.
 For $\T=\{0,1\}$ the two measures are $m_\Delta=\delta_0$ and
@@ -1620,7 +1630,7 @@ $
 is invariant. Thus, $\log\phi$ isolates the oriented (time-asymmetric) component
 of the local lattice structure.
 
-Moreover, for $t_k\in\T$,
+Moreover, if $\mu(t_k)>0$ and $\nu(t_k)>0$ for every $m\le k\le n$, then
 \[
 \prod_{k=m}^n \phi(t_k)
 =
@@ -1704,15 +1714,15 @@ providing a natural notion of lattice acceleration:
 
 \begin{itemize}
 
-\item Uniform lattice ($\phi(t_k)=1$):
-Step sizes are constant, $h_k=h_{k-1}$. The lattice has constant resolution
-(e.g., $\Z$ or $h\Z$).
+\item Equal adjacent steps ($\phi(t_k)=1$): $h_k=h_{k-1}$ at this index.
+If this equality holds at every index of the orbit, all steps have the same
+length $h$, and $t_k=t_0+kh$.
 
-\item Expanding lattice ($\phi(t_k)>1$):
-Step sizes increase locally, $h_k>h_{k-1}$. The lattice spacing grows moving forward in the time scale.
+\item Local expansion ($\phi(t_k)>1$): the outgoing step is longer than the
+incoming step, $h_k>h_{k-1}$.
 
-\item Contracting lattice ($\phi(t_k)<1$):
-Step sizes decrease locally, $h_k<h_{k-1}$. The lattice spacing shrinks moving forward in the time scale.
+\item Local contraction ($\phi(t_k)<1$): the outgoing step is shorter than the
+incoming step, $h_k<h_{k-1}$.
 
 \end{itemize}
 

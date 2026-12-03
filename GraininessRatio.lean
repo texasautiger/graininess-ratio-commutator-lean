@@ -1,3 +1,5 @@
 import GraininessRatio.Operators
 import GraininessRatio.Measures
 import GraininessRatio.Lattices
+import GraininessRatio.Energy
+import GraininessRatio.Consequences

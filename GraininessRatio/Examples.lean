@@ -75,7 +75,7 @@ theorem refinement_needs_both_steps :
     Tendsto (fun n : ℕ => Real.sqrt (1 * (1 / ((n:ℝ)+1)))) atTop (𝓝 0) ∧
       ((1:ℝ)^2 - 0^2)/(1-0) ≠ deriv (fun x : ℝ => x^2) 0 := by
   constructor
-  · simpa using (Real.continuous_sqrt.continuousAt.tendsto.comp
+  · simpa only [one_mul, Real.sqrt_zero, Function.comp_def] using (Real.continuous_sqrt.continuousAt.tendsto.comp
       (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto _ atTop (𝓝 (0:ℝ))))
   · norm_num [deriv_pow]
 

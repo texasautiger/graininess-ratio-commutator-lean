@@ -118,8 +118,22 @@ theorem dynamic_second_commutator (σ ρ : T → T) (h : ∀ t, Interior σ ρ t
   have he : adj (backwardOp ρ) (forwardOp σ) =
       (multOp (phi σ ρ)-1) * (forwardOp σ * backwardOp ρ) := by
     rw [adj, operator_reordering σ ρ h, sub_mul, one_mul]
-  rw [he, adj_product]
-  unfold adj
-  noncomm_ring
+  have hs : adj (forwardOp σ) (multOp (phi σ ρ) - 1) = adj (forwardOp σ) (multOp (phi σ ρ)) := by
+    simp only [adj, mul_sub, sub_mul, mul_one, one_mul]
+    abel
+  rw [he, adj_product, hs]
+
+theorem constant_ratio_hierarchies (σ ρ : T → T) (h : ∀ t, Interior σ ρ t)
+    (q : ℝ) (hq : q ≠ 0) (hp : ∀ t, phi σ ρ t = q) (k : ℕ) :
+    let N := backwardOp ρ
+    let D := forwardOp σ
+    (adj N)^[k] D = (algebraMap ℝ (Module.End ℝ (T → ℝ)) q - 1)^k * D * N^k ∧
+    (adj D)^[k] N = (algebraMap ℝ (Module.End ℝ (T → ℝ)) q⁻¹ - 1)^k * N * D^k := by
+  apply both_hierarchies _ _ q hq _ k
+  apply LinearMap.ext
+  intro f
+  funext t
+  change nabla ρ (delta σ f) t = q * delta σ (nabla ρ f) t
+  rw [← hp t, graininessRatio_identity σ ρ f t (h t).prev_next (h t).next_prev (h t).mu_pos (h t).nu_pos]
 
 end GraininessRatio

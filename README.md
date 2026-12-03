@@ -4,13 +4,15 @@ Lean 4 and mathlib formalization accompanying John M. Davis's *Graininess Ratio 
 
 | Manuscript topic | Lean module | Content |
 | --- | --- | --- |
-| Discrete jumps and Key Identity | [Geometry](GraininessRatio/Geometry.lean), [Identity](GraininessRatio/Identity.lean) | Infimum and supremum jumps on a closed subset of ℝ, the order characterization at scattered points, and mixed derivatives |
+| Discrete jumps and Key Identity | [Hilger](GraininessRatio/Hilger.lean), [Geometry](GraininessRatio/Geometry.lean), [Identity](GraininessRatio/Identity.lean) | Neighborhood derivative definitions, infimum and supremum jumps on a closed subset of ℝ, the order characterization at scattered points, and mixed derivatives |
 | Centered Laplacian and commutator | [Local](GraininessRatio/Local.lean), [Consequences](GraininessRatio/Consequences.lean) | Factorizations, stencil, commutation at a point for all test functions, magnitude and both spectral reordering equivalences |
 | Operator algebra | [Operators](GraininessRatio/Operators.lean) | Iterated adjoints for a skew relation, product decomposition, shifted multiplication commutators and a bounded supremum estimate |
-| Measures and integrals | [Measures](GraininessRatio/Measures.lean) | Change of density for positive finite atomic weights by taking counting measure as the base, almost-everywhere Radon–Nikodym identity under σ-finiteness, and same-set integration |
+| Measures and integrals | [Measures](GraininessRatio/Measures.lean), [Atomic](GraininessRatio/Atomic.lean) | Change of density for positive finite atomic weights by taking counting measure as the base, almost-everywhere Radon–Nikodym identity under σ-finiteness, pointwise density on positive atoms, same-set integration and the half-open endpoint correction |
 | Classification and examples | [Lattices](GraininessRatio/Lattices.lean), [Examples](GraininessRatio/Examples.lean) | Integer-indexed classification, lattice stencils, ratio limits and the central-difference error bound from cubic Taylor remainders |
 | Time reversal and mesh geometry | [Lattices](GraininessRatio/Lattices.lean), [Consequences](GraininessRatio/Consequences.lean) | Reflected three-point geometry, reciprocal ratio, sign of the logarithm and resolution/skew reconstruction |
 | Energy and spectral counterexamples | [Energy](GraininessRatio/Energy.lean) | Weighted squared norms, commutator pairing and an adjacent-basis test for symmetry |
+
+[The structural summary](GraininessRatio/Summary.lean) collects the operator, commutator, atomic density and multiplier identities in a single theorem.
 
 ## Statements requiring revision
 

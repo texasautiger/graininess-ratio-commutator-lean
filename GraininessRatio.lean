@@ -1,8 +1,5 @@
-import GraininessRatio.Operators
-import GraininessRatio.Measures
-import GraininessRatio.Lattices
-import GraininessRatio.Energy
+import GraininessRatio.Hilger
 import GraininessRatio.Consequences
 import GraininessRatio.Examples
-import GraininessRatio.Geometry
-import GraininessRatio.Atomic
+import GraininessRatio.Energy
+import GraininessRatio.Summary
